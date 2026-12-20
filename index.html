@@ -1,0 +1,568 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandeep Reddy Sanagala — Programmatic Analyst</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#004532',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#065F46',
+            'light-on-primary-container': '#8BD6B7',
+            'light-secondary': '#805600',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#FEB63C',
+            'light-on-secondary-container': '#6E4900',
+            'light-tertiary': '#652925',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#823F3A',
+            'light-on-tertiary-container': '#FFB4AD',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F8FAF9',
+            'light-on-background': '#191C1C',
+            'light-surface': '#F8FAF9',
+            'light-surface-dim': '#D8DADA',
+            'light-surface-bright': '#F8FAF9',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F2F4F3',
+            'light-surface-container': '#ECEEED',
+            'light-surface-container-high': '#E6E9E8',
+            'light-surface-container-highest': '#E1E3E2',
+            'light-on-surface': '#191C1C',
+            'light-surface-variant': '#DAE5DE',
+            'light-on-surface-variant': '#3F4944',
+            'light-outline': '#6F7973',
+            'light-outline-variant': '#BEC9C2',
+            'light-inverse-surface': '#2E3131',
+            'light-inverse-on-surface': '#EFF1F0',
+            'light-inverse-primary': '#8BD6B6'
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '6px',
+            'md': '8px',
+            'lg': '12px',
+            'full': '9999px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '56px',
+            'page-margin': '24px'
+          },
+          fontFamily: {
+            'display': ['"Crimson Pro"', 'serif'],
+            'headline': ['"Crimson Pro"', 'serif'],
+            'title': ['"Commissioner"', 'sans-serif'],
+            'body': ['"Commissioner"', 'sans-serif'],
+            'label': ['"Commissioner"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '600' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+            'mono-metric': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }]
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)'
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Editorial Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sandeep Sanagala</span>
+          <span class="hidden sm:inline-block text-light-outline-variant" aria-hidden="true">/</span>
+          <span data-design-text-token="label-sm" class="hidden sm:inline-block font-mono text-label-sm text-light-on-surface-variant">PROGRAMMATIC ANALYST</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#capabilities" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Capabilities</a>
+          <a href="#experience" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Experience</a>
+          <a href="#credentials" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Credentials</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="mailto:sanagala98@gmail.com?subject=Programmatic%20Analyst%20Opportunity" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Email Sandeep</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Asymmetric Split Hero -->
+      <section class="max-w-6xl mx-auto px-page-margin pt-gutter-xl pb-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Left Column: Positioning & Actions -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <!-- COMPONENT: chip-with-icon -->
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-md">Auckland, New Zealand</span>
+              </span>
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-secondary font-label text-label-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                <span>Available for Programmatic Analyst Roles</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+                Sandeep Reddy Sanagala
+              </h1>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary text-balance">
+                Full-Funnel Programmatic &amp; Paid Media Specialist — DV360, The Trade Desk &amp; Google Ads
+              </p>
+              <!-- COMPONENT: typography-body -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                Programmatic advertising professional with 3.5 years of hands-on experience planning, trafficking, and optimizing end-to-end digital campaigns across Display, Video, CTV/OTT, YouTube, and Search to maximize ROAS and media efficiency.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="mailto:sanagala98@gmail.com?subject=Programmatic%20Analyst%20Role" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-lg">Contact for Analyst Role</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="tel:+64220982650" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 tabular-nums">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                <span data-design-text-token="label-lg">+64 220982650</span>
+              </a>
+
+              <!-- COMPONENT: button-icon -->
+              <button id="copy-email-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy email address sanagala98@gmail.com" title="Copy email address" class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span id="copy-email-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">content_copy</span>
+              </button>
+              <span id="copy-feedback" data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary" hidden>Copied email</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Portrait Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md">
+              <div class="aspect-[4/4] w-full overflow-hidden rounded-sm bg-light-surface-container-low">
+                <img src="images/image_1.png" alt="Portrait of Sandeep Reddy Sanagala, Programmatic Analyst" class="w-full h-full object-cover object-top">
+              </div>
+              <div class="pt-gutter-md flex items-center justify-between gap-gutter-sm border-t border-light-outline-variant mt-gutter-md">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Programmatic Associate → Analyst</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Zeta Global Alumni • MSc Graduate</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-primary tabular-nums shrink-0">3.5 YRS EXP</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 4-Metric Proof Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md mt-gutter-xl">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="mono-metric" class="font-mono text-mono-metric text-light-primary tabular-nums">3.5 Yrs</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Campaign Execution</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Apr 2023 – Aug 2026</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="mono-metric" class="font-mono text-mono-metric text-light-primary tabular-nums">4 DSPs</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Core Ad-Tech Stack</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">DV360, TTD, CM360, Google Ads</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="mono-metric" class="font-mono text-mono-metric text-light-primary tabular-nums">6+</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Media Channels</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Display, Video, CTV/OTT, Search</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="mono-metric" class="font-mono text-mono-metric text-light-primary tabular-nums">MSc 2023</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Teesside University</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Master of Science</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Platform & Capability Matrix -->
+      <section id="capabilities" class="border-t border-light-outline-variant bg-light-surface-container-low py-section">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-light-primary">Platform &amp; Analytical Stack</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                End-to-End Programmatic Capabilities
+              </h2>
+            </div>
+
+            <!-- Interactive Filter Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-sm shrink-0" role="group" aria-label="Filter capabilities by domain">
+              <!-- COMPONENT: chip-filter-active -->
+              <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" data-filter="all" aria-pressed="true" type="button" class="filter-chip inline-flex items-center px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">All Capabilities</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="dsp" aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant hover:text-light-on-surface">
+                <span data-design-text-token="label-md">DSPs &amp; Ecosystem</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="sem" aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant hover:text-light-on-surface">
+                <span data-design-text-token="label-md">Google Ads &amp; Channels</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="measurement" aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant hover:text-light-on-surface">
+                <span data-design-text-token="label-md">Measurement &amp; QA</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="capability-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Card 1: DV360 -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" data-category="dsp" class="capability-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Display &amp; Video 360</h3>
+                    <p data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary mt-1">PRIMARY DSP</p>
+                  </div>
+                  <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">monitoring</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Advertiser setup, campaign structuring, Insertion Orders (IOs), Line Items, creative assignments, inventory selection, bid strategy configuration, and budget allocation.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-1.5">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">IOs &amp; Line Items</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">CM360 Trafficking</span>
+              </div>
+            </article>
+
+            <!-- Card 2: The Trade Desk -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" data-category="dsp" class="capability-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">The Trade Desk (TTD)</h3>
+                    <p data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary mt-1">OMNICHANNEL DSP</p>
+                  </div>
+                  <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">tune</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Campaign execution, audience activation, inventory management, Koa AI optimization, manual and automated bid adjustments, pacing control, and performance analysis.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-1.5">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Koa AI</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Pacing Control</span>
+              </div>
+            </article>
+
+            <!-- Card 3: Programmatic Ecosystem -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" data-category="dsp" class="capability-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Programmatic Ecosystem</h3>
+                    <p data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary mt-1">BUYING ARCHITECTURE</p>
+                  </div>
+                  <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">hub</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Deep fluency across DSPs, SSPs, Ad Exchanges, and DMPs. Experienced in Real-Time Bidding (RTB), Private Marketplace (PMP), Open Auction, and Programmatic Guaranteed (PG).
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-1.5">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">RTB &amp; PMP</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">PG Deals</span>
+              </div>
+            </article>
+
+            <!-- Card 4: Google Ads & SEM -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" data-category="sem" class="capability-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Google Ads &amp; SEM</h3>
+                    <p data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary mt-1">SEARCH, VIDEO &amp; DEMAND GEN</p>
+                  </div>
+                  <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">ads_click</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Search, Display, YouTube, and Demand Gen campaign management. Keyword &amp; search term analysis, match types, negative keywords, ad copy testing, and Quality Score optimization.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-1.5">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Quality Score</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Negative Keywords</span>
+              </div>
+            </article>
+
+            <!-- Card 5: Audience & Channels -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" data-category="sem" class="capability-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Audience &amp; Omnichannel</h3>
+                    <p data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary mt-1">TARGETING &amp; FORMATS</p>
+                  </div>
+                  <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">group_work</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  1P/3P audiences, behavioral, contextual, geo, device, custom, lookalike targeting, and frequency capping across Display, Video, Native, Connected TV (CTV), OTT, and YouTube.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-1.5">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">CTV &amp; OTT</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">1P / 3P Data</span>
+              </div>
+            </article>
+
+            <!-- Card 6: Measurement, KPIs & QA -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" data-category="measurement" class="capability-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Measurement, KPIs &amp; QA</h3>
+                    <p data-design-text-token="label-sm" class="font-mono text-label-sm text-light-primary mt-1">ANALYTICS &amp; BRAND SAFETY</p>
+                  </div>
+                  <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">verified_user</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  GA4 integration, Google tag conversion tracking, A/B testing, and KPI optimization (ROAS, CPA, CTR, CPC, CPM, CPCV, VCR, viewability) alongside ad verification and brand safety QA.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-1.5">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">GA4 &amp; ROAS</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Brand Safety</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Professional Experience -->
+      <section id="experience" class="max-w-6xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+
+          <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-light-primary">Professional Experience</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              3.5 Years at Zeta Global
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Owned full-lifecycle programmatic execution, trafficking, bidding optimization, and client performance reporting across enterprise ad accounts.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+
+              <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+                <div>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Programmatic Associate</h3>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Zeta Global • Hyderabad, India</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm px-3 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface tabular-nums self-start sm:self-auto">
+                  APRIL 2023 – AUGUST 2026
+                </span>
+              </header>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">layers</span>
+                    <span>Campaign Architecture &amp; Bidding</span>
+                  </h4>
+                  <ul class="flex flex-col gap-gutter-sm text-body-md text-light-on-surface-variant">
+                    <li data-design-text-token="body-md" class="text-pretty">Executed and optimized programmatic campaigns across DV360, The Trade Desk (TTD), CM360, and Google Ads against client KPIs.</li>
+                    <li data-design-text-token="body-md" class="text-pretty">Configured Insertion Orders (IOs), Line Items, creative assignments, audience segments, and inventory curation.</li>
+                    <li data-design-text-token="body-md" class="text-pretty">Calibrated manual and automated bidding strategies, pacing, and budget utilization to hit delivery and ROI targets.</li>
+                  </ul>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">insights</span>
+                    <span>Analytics, SEM &amp; Operational QA</span>
+                  </h4>
+                  <ul class="flex flex-col gap-gutter-sm text-body-md text-light-on-surface-variant">
+                    <li data-design-text-token="body-md" class="text-pretty">Tracked CTR, CPC, CPA, CPM, ROAS, and conversion trends to drive continuous data-backed optimizations.</li>
+                    <li data-design-text-token="body-md" class="text-pretty">Managed Google Ads Search, Display, and Video campaigns including keyword research, negative keywords, and Quality Score reviews.</li>
+                    <li data-design-text-token="body-md" class="text-pretty">Partnered with account managers and creative teams on ad trafficking, QA validation, tracking troubleshooting, and reporting.</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Education & Contact Footer Band -->
+      <section id="credentials" class="border-t border-light-outline-variant bg-light-surface-container-low py-section">
+        <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Education Card -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-light-primary">Education</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Master of Science</h3>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">Teesside University • 2023</p>
+            </div>
+            <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap gap-2">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">ROAS &amp; CPA Analysis</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Media Forecasting</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface-variant">A/B Testing</span>
+            </div>
+          </article>
+
+          <!-- Direct Contact Card -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-light-primary">Direct Contact</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Hiring for a Programmatic Analyst?</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Based in Auckland, New Zealand and ready to support DSP campaign strategy, execution, and reporting.
+              </p>
+            </header>
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <a href="mailto:sanagala98@gmail.com" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline">sanagala98@gmail.com</a>
+                <a href="tel:+64220982650" data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface-variant hover:text-light-on-surface tabular-nums">+64 220982650</a>
+              </div>
+              <a href="mailto:sanagala98@gmail.com?subject=Programmatic%20Analyst%20Interview" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg">Schedule a Call</span>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface py-gutter-lg">
+      <div class="max-w-6xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sandeep Reddy Sanagala • Programmatic Analyst Portfolio</p>
+        <p data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant">AUCKLAND, NEW ZEALAND</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var filterButtons = document.querySelectorAll('.filter-chip');
+      var cards = document.querySelectorAll('.capability-card');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter');
+
+          filterButtons.forEach(function (other) {
+            var isSelected = other === btn;
+            other.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              other.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant', 'hover:bg-light-surface-variant', 'hover:text-light-on-surface');
+              other.classList.add('bg-light-primary', 'text-light-on-primary');
+            } else {
+              other.classList.remove('bg-light-primary', 'text-light-on-primary');
+              other.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant', 'hover:bg-light-surface-variant', 'hover:text-light-on-surface');
+            }
+          });
+
+          cards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            if (target === 'all' || cat === target) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyIcon = document.getElementById('copy-email-icon');
+      var copyFeedback = document.getElementById('copy-feedback');
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('sanagala98@gmail.com').catch(function () {});
+          }
+          if (copyIcon) copyIcon.textContent = 'check';
+          if (copyFeedback) copyFeedback.removeAttribute('hidden');
+          setTimeout(function () {
+            if (copyIcon) copyIcon.textContent = 'content_copy';
+            if (copyFeedback) copyFeedback.setAttribute('hidden', '');
+          }, 2000);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
